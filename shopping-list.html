@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping List — All Garden Beds</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --soil: #4E342E;
+      --soil-light: #6D4C41;
+      --bg: #FAF8F5;
+      --text: #2C1810;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 1.5rem;
+      line-height: 1.6;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ── NAV BAR ── */
+    .garden-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      padding: 0.75rem;
+      background: #EFEBE9;
+      border-radius: 12px;
+    }
+    .garden-nav a {
+      text-decoration: none;
+      padding: 0.45rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--soil);
+      background: white;
+      border: 1px solid #D7CCC8;
+      transition: all 0.15s ease;
+    }
+    .garden-nav a:hover {
+      background: #4E342E;
+      color: white;
+      border-color: #4E342E;
+    }
+    .garden-nav a.active {
+      background: #388E3C;
+      color: white;
+      border-color: #388E3C;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #E8E0D8;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--soil);
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.02em;
+    }
+    header h1 span { color: #388E3C; }
+    header .subtitle {
+      font-size: 1rem;
+      color: #8D6E63;
+      font-weight: 400;
+    }
+
+    .garden-section {
+      margin-bottom: 2.5rem;
+    }
+    .garden-section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--soil);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bed-label {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+    .bed-ground { background: #FFF3E0; color: #E65100; }
+    .bed-standing { background: #E8F5E9; color: #2E7D32; }
+    .bed-raised { background: #E8EAF6; color: #283593; }
+
+    .shop-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    .shop-table th {
+      background: #EFEBE9;
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      font-weight: 600;
+      color: var(--soil);
+      border-bottom: 2px solid #D7CCC8;
+    }
+    .shop-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid #EFEBE9;
+    }
+    .shop-table tr:hover td { background: #FFF8E1; }
+
+    .shop-table .qty {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .section-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .totals-bar {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #EFEBE9;
+      border-radius: 12px;
+    }
+    .total-item {
+      text-align: center;
+    }
+    .total-item .number {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--soil);
+    }
+    .total-item .label {
+      font-size: 0.78rem;
+      color: #8D6E63;
+      font-weight: 500;
+    }
+
+    @media print {
+      .garden-nav { display: none; }
+      .shop-table { font-size: 0.8rem; }
+    }
+    @media (max-width: 650px) {
+      body { padding: 0.75rem; }
+      header h1 { font-size: 1.5rem; }
+      .garden-nav a { font-size: 0.78rem; padding: 0.4rem 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV BAR ── -->
+<nav class="garden-nav">
+  <a href="garden-plan.html">🌱 Garden Box</a>
+  <a href="standing-boxes-plan.html">📦 Standing Boxes</a>
+  <a href="raised-bed-plan.html">🥬 Raised Bed</a>
+  <a href="shopping-list.html" class="active">🛒 Shopping List</a>
+</nav>
+
+<header>
+  <h1>🛒 Master <span>Shopping List</span></h1>
+  <p class="subtitle">All plants across every bed — one list to bring to the garden center</p>
+</header>
+
+<!-- ══════════════════════ GARDEN BOX ══════════════════════ -->
+<section class="garden-section">
+  <h2>🌱 Garden Box <span class="bed-label bed-ground">8 × 16 ft · In-Ground</span></h2>
+  <div style="overflow-x:auto;">
+    <table class="shop-table">
+      <thead>
+        <tr><th>Plant</th><th style="text-align:center">Qty</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>🍅 Tomato (indeterminate)</td><td class="qty">5</td><td>~36″ staggered; primary crop</td></tr>
+        <tr><td>🌶 Hot Pepper (mixed varieties)</td><td class="qty">16</td><td>Jalapeño, Habanero, Cayenne, Serrano, Thai, Ghost, Scotch Bonnet, Poblano (×2 each)</td></tr>
+        <tr><td>🌿 Sweet Basil</td><td class="qty">~6</td><td>Pest control &amp; flavor booster</td></tr>
+        <tr><td>🌸 Sweet Alyssum</td><td class="qty">~8</td><td>Pollinator magnet, living mulch</td></tr>
+        <tr><td>🌿 Cilantro / Dill</td><td class="qty">~3</td><td>Beneficial insect attractor</td></tr>
+        <tr><td>🌿 Summer Savory / Chamomile</td><td class="qty">~2</td><td>Bean protector, pest deterrent</td></tr>
+        <tr><td>🌿 Thyme</td><td class="qty">~4</td><td>Ground cover, whitefly repellent</td></tr>
+        <tr><td>🌸 Radish</td><td class="qty">~5</td><td>Fast crop, flea beetle trap</td></tr>
+        <tr><td>💜 Borage</td><td class="qty">2</td><td>Pollinator, hornworm deterrent</td></tr>
+        <tr><td>🌼 French Marigold</td><td class="qty">~14</td><td>Nematode killer, pest barrier</td></tr>
+        <tr><td>🟠 Nasturtium</td><td class="qty">~10</td><td>Aphid trap crop, edible</td></tr>
+        <tr><td>🟢 Parsley</td><td class="qty">~10</td><td>Beneficial insect attractor</td></tr>
+        <tr><td>🩷 Chives</td><td class="qty">~2</td><td>Aphid &amp; beetle deterrent</td></tr>
+        <tr><td>🔵 Oregano</td><td class="qty">~2</td><td>Aromatic pest barrier</td></tr>
+        <tr><td>🧄 Garlic</td><td class="qty">~6</td><td>Antifungal, pest repellent</td></tr>
+        <tr><td>🧅 Bunching Onion</td><td class="qty">~4</td><td>Pest deterrent, edible allium</td></tr>
+        <tr><td>🫘 Bush Beans</td><td class="qty">~8</td><td>Nitrogen fixer, soil health</td></tr>
+        <tr><td>🥕 Carrots</td><td class="qty">~24+</td><td>Soil structure, deep root</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════ STANDING BOXES ══════════════════════ -->
+<section class="garden-section">
+  <h2>📦 Standing Boxes <span class="bed-label bed-standing">3 × 20″ × 45″ · Self-Watering</span></h2>
+  <div style="overflow-x:auto;">
+    <table class="shop-table">
+      <thead>
+        <tr><th>Plant</th><th style="text-align:center">Qty</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>🥒 Bush Cucumber</td><td class="qty">3</td><td>Spacemaster or Salad Bush — Box 1</td></tr>
+        <tr><td>🌿 Dill</td><td class="qty">3</td><td>Bouquet or Fernleaf; direct sow — Box 1</td></tr>
+        <tr><td>🌸 Petunia</td><td class="qty">4</td><td>Sticky leaves trap cucumber beetles — Box 1</td></tr>
+        <tr><td>🍓 Everbearing Strawberry</td><td class="qty">7</td><td>Albion, Seascape, or Ozark Beauty — Box 2</td></tr>
+        <tr><td>🌿 Mint</td><td class="qty">3</td><td>Spearmint or chocolate mint — Box 2</td></tr>
+        <tr><td>🍆 Compact Eggplant</td><td class="qty">3</td><td>Hansel, Fairy Tale, or Patio Baby — Box 3</td></tr>
+        <tr><td>🫛 Sugar Snap Pea</td><td class="qty">4</td><td>Sugar Snap or Sugar Ann; needs stakes — Box 3</td></tr>
+        <tr><td>🧅 Green Onion</td><td class="qty">3</td><td>Evergreen Hardy White — Box 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════ RAISED BED ══════════════════════ -->
+<section class="garden-section">
+  <h2>🥬 Raised Bed <span class="bed-label bed-raised">4 × 8 ft · 12″/8″ Deep</span></h2>
+  <div style="overflow-x:auto;">
+    <table class="shop-table">
+      <thead>
+        <tr><th>Plant</th><th style="text-align:center">Qty</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>🥦 Broccoli</td><td class="qty">4</td><td>Calabrese, De Cicco, Waltham 29, Green Magic — South half</td></tr>
+        <tr><td>🥦 Cauliflower</td><td class="qty">2</td><td>Snowball, Graffiti (purple) — South half</td></tr>
+        <tr><td>🫒 Beets</td><td class="qty">4</td><td>Detroit Dark Red, Golden, Chioggia, Cylindra — South half</td></tr>
+        <tr><td>🟣 Turnips</td><td class="qty">4</td><td>Purple Top, Tokyo Cross, Hakurei, Golden Globe — South half</td></tr>
+        <tr><td>🥒 Zucchini</td><td class="qty">2</td><td>Black Beauty &amp; Patio Star (bush types) — South half</td></tr>
+        <tr><td>🥬 Bok Choy</td><td class="qty">4</td><td>Joi Choi, Mei Qing, Baby — North half</td></tr>
+        <tr><td>🟣 Kohlrabi</td><td class="qty">3</td><td>Purple Vienna, White Vienna, Early White — North half</td></tr>
+        <tr><td>🌱 Radish</td><td class="qty">3</td><td>Cherry Belle, French Breakfast, Watermelon — North half</td></tr>
+        <tr><td>🧅 Green Onion</td><td class="qty">2</td><td>Evergreen Hardy White; pest deterrent — North half</td></tr>
+        <tr><td>🧄 Garlic</td><td class="qty">2</td><td>Softneck &amp; Hardneck; pest deterrent — North half</td></tr>
+        <tr><td>🌼 Chamomile</td><td class="qty">2</td><td>German chamomile; brassica companion — North half</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════ GRAND TOTAL ══════════════════════ -->
+<section class="garden-section">
+  <h2>📊 Grand Total</h2>
+  <div class="totals-bar">
+    <div class="total-item">
+      <div class="number">~190+</div>
+      <div class="label">Total Plants</div>
+    </div>
+    <div class="total-item">
+      <div class="number">4</div>
+      <div class="label">Garden Beds</div>
+    </div>
+    <div class="total-item">
+      <div class="number">~38</div>
+      <div class="label">Unique Species</div>
+    </div>
+  </div>
+  <p style="font-size:0.82rem; color:#8D6E63; margin-top:1rem; text-align:center;">
+    Includes the greens box (not shown here) with lettuce, spinach, arugula, kale, swiss chard &amp; cilantro.
+  </p>
+</section>
+
+</body>
+</html>

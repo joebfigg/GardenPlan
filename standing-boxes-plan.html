@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Standing Boxes Planting Plan — 3 × (20″ × 45″)</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cucumber: #388E3C;
+      --strawberry: #D32F2F;
+      --mint: #26A69A;
+      --eggplant: #5E35B1;
+      --beet: #880E4F;
+      --swisschard: #F57F17;
+      --zucchini: #558B2F;
+      --snapPea: #66BB6A;
+      --greenOnion: #7CB342;
+      --dill: #8BC34A;
+      --petunia: #8E24AA;
+      --celery: #00C853;
+      --soil: #4E342E;
+      --soil-light: #6D4C41;
+      --wood: #795548;
+      --bg: #FAF8F5;
+      --text: #2C1810;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 1.5rem;
+      line-height: 1.6;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #E8E0D8;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--soil);
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.02em;
+    }
+    header h1 span { color: #388E3C; }
+    header .subtitle {
+      font-size: 1rem;
+      color: #8D6E63;
+      font-weight: 400;
+    }
+    .specs {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .spec {
+      background: #EFEBE9;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--soil);
+    }
+
+    /* ── SECTIONS ── */
+    .garden-section {
+      margin-bottom: 2.5rem;
+    }
+    .garden-section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--soil);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ── OVERVIEW LAYOUT ── */
+    .overview-wrapper {
+      position: relative;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 2rem 0;
+    }
+    .overview-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: center;
+    }
+    .box-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .box-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--soil);
+      margin-bottom: 0.4rem;
+    }
+    .box-dims {
+      font-size: 0.72rem;
+      color: #8D6E63;
+      margin-bottom: 0.5rem;
+    }
+    .gap-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      color: #A1887F;
+      text-align: center;
+    }
+
+    /* ── INDIVIDUAL BOX GRIDS ── */
+    .box-bed {
+      border: 5px solid var(--wood);
+      border-radius: 6px;
+      background: var(--soil);
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12), inset 0 0 20px rgba(0,0,0,0.2);
+      width: 260px;
+    }
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      aspect-ratio: 45 / 20;
+      gap: 1px;
+      padding: 2px;
+    }
+    .mini-cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      cursor: default;
+      background: rgba(255,255,255,0.04);
+    }
+    .mini-cell:hover {
+      transform: scale(1.12);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+    .mini-cell[data-tip]:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3E2723;
+      color: #FFF;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.65rem;
+      font-weight: 500;
+      white-space: nowrap;
+      z-index: 100;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .mini-plant {
+      width: 70%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .mini-plant-lg {
+      width: 85%;
+      font-size: 0.7rem;
+    }
+
+    /* Plant colors */
+    .p-cucumber    { background: var(--cucumber); }
+    .p-strawberry  { background: var(--strawberry); }
+    .p-mint        { background: var(--mint); }
+    .p-eggplant    { background: var(--eggplant); }
+    .p-beet        { background: var(--beet); }
+    .p-swisschard  { background: var(--swisschard); color: #4E342E; text-shadow: none; }
+    .p-zucchini    { background: var(--zucchini); }
+    .p-snapPea     { background: var(--snapPea); }
+    .p-greenOnion  { background: var(--greenOnion); }
+    .p-dill        { background: var(--dill); }
+    .p-petunia     { background: var(--petunia); }
+    .p-celery      { background: var(--celery); }
+
+    /* ── DETAILED BOX SECTIONS ── */
+    .detail-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .detail-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #E8E0D8;
+    }
+    .detail-card h3 {
+      font-size: 1.05rem;
+      color: var(--soil);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #E8E0D8;
+    }
+
+    /* Detailed grid (larger) */
+    .detail-bed {
+      border: 5px solid var(--wood);
+      border-radius: 6px;
+      background: var(--soil);
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.2);
+      max-width: 500px;
+      margin: 0 auto 1rem;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      aspect-ratio: 45 / 20;
+      gap: 2px;
+      padding: 3px;
+    }
+    .cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      cursor: default;
+      background: rgba(255,255,255,0.04);
+      min-height: 0;
+    }
+    .cell:hover {
+      transform: scale(1.08);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+    .cell[data-tip]:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3E2723;
+      color: #FFF;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      white-space: nowrap;
+      z-index: 100;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    .plant {
+      width: 72%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.6rem, 2vw, 0.9rem);
+      font-weight: 600;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .plant-lg {
+      width: 88%;
+      font-size: clamp(0.7rem, 2.2vw, 1rem);
+    }
+
+    /* Compass */
+    .compass { font-weight: 600; color: var(--soil); font-size: 0.8rem; text-align: center; }
+    .compass-n { margin-bottom: 0.35rem; }
+    .compass-s { margin-top: 0.35rem; }
+    .compass-sides {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .compass-w, .compass-e {
+      writing-mode: vertical-lr;
+      font-weight: 600;
+      color: var(--soil);
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.2rem;
+    }
+    .compass-w { transform: rotate(180deg); }
+    .dim-label {
+      text-align: center;
+      font-size: 0.7rem;
+      color: #A1887F;
+      font-weight: 500;
+    }
+
+    /* ── LEGEND ── */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.6rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.75rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .legend-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+    .legend-info { display: flex; flex-direction: column; }
+    .legend-info strong { font-size: 0.85rem; }
+    .legend-info small { font-size: 0.72rem; color: #8D6E63; }
+
+    /* ── TABLES ── */
+    .companion-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .companion-table th {
+      background: #EFEBE9;
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      font-weight: 600;
+      color: var(--soil);
+      border-bottom: 2px solid #D7CCC8;
+    }
+    .companion-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid #EFEBE9;
+    }
+    .companion-table tr:hover td { background: #FFF8E1; }
+
+    /* ── TIP CARDS ── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .tip-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #E8E0D8;
+    }
+    .tip-card h3 {
+      font-size: 1rem;
+      color: var(--soil);
+      margin-bottom: 0.6rem;
+    }
+    .tip-card li {
+      margin-bottom: 0.4rem;
+      margin-left: 1.2rem;
+      font-size: 0.88rem;
+    }
+
+    /* ── CALENDAR ── */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: 130px repeat(8, 1fr);
+      gap: 2px;
+      font-size: 0.72rem;
+      background: #EFEBE9;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .cal-header {
+      background: var(--soil);
+      color: white;
+      padding: 0.5rem 0.35rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    .cal-plant {
+      background: white;
+      padding: 0.4rem 0.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .cal-cell {
+      background: white;
+      padding: 0.3rem 0.2rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-active {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.65rem;
+    }
+    .cal-indoor    { background: #E8EAF6; color: #283593; }
+    .cal-direct    { background: #E8F5E9; color: #2E7D32; }
+    .cal-transplant { background: #FFF3E0; color: #E65100; }
+    .cal-harvest   { background: #FCE4EC; color: #C62828; }
+
+    /* ── PRINT ── */
+    @media print {
+      body { padding: 0.5rem; max-width: 100%; }
+      .cell:hover, .mini-cell:hover { transform: none; box-shadow: none; }
+      .tip-card, .detail-card, .legend-item { break-inside: avoid; }
+    }
+
+    /* ── MOBILE ── */
+    @media (max-width: 650px) {
+      body { padding: 0.75rem; }
+      header h1 { font-size: 1.5rem; }
+      .overview-layout { gap: 16px; }
+      .box-bed { width: 200px; }
+      .detail-boxes { grid-template-columns: 1fr; }
+    }
+
+    /* ── NAV BAR ── */
+    .garden-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      padding: 0.75rem;
+      background: #EFEBE9;
+      border-radius: 12px;
+    }
+    .garden-nav a {
+      text-decoration: none;
+      padding: 0.45rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--soil);
+      background: white;
+      border: 1px solid #D7CCC8;
+      transition: all 0.15s ease;
+    }
+    .garden-nav a:hover {
+      background: #4E342E;
+      color: white;
+      border-color: #4E342E;
+    }
+    .garden-nav a.active {
+      background: #388E3C;
+      color: white;
+      border-color: #388E3C;
+    }
+
+    @media print {
+      .garden-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV BAR ── -->
+<nav class="garden-nav">
+  <a href="garden-plan.html">🌱 Garden Box</a>
+  <a href="standing-boxes-plan.html" class="active">📦 Standing Boxes</a>
+  <a href="raised-bed-plan.html">🥬 Raised Bed</a>
+  <a href="shopping-list.html">🛒 Shopping List</a>
+</nav>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header>
+  <h1>🌱 Standing Box <span>Planting Plan</span></h1>
+  <p class="subtitle">Three self-watering raised planters — 20″ × 45″ each</p>
+  <div class="specs">
+    <span class="spec">📐 20″ × 45″ × 3 boxes</span>
+    <span class="spec">💧 Self-Watering</span>
+    <span class="spec">↕ 32″ apart</span>
+    <span class="spec">☀️ Full Sun</span>
+    <span class="spec">🧭 Long side E–W</span>
+  </div>
+</header>
+
+<!-- ══════════════════════ OVERVIEW LAYOUT ══════════════════════ -->
+<section class="garden-section">
+  <h2>🗺️ Site Overview — View from Above</h2>
+
+  <div class="overview-wrapper">
+    <div class="compass compass-s" style="text-align:center;">↑ SOUTH (yard) ↑</div>
+    <div style="display:flex; align-items:center; justify-content:center; margin:0.5rem 0;">
+      <div class="compass-e" style="writing-mode:vertical-lr; transform:rotate(180deg); padding:0 0.5rem;">← EAST</div>
+
+      <div class="overview-layout">
+        <!-- BOX 1 (South — furthest from house) -->
+        <div class="box-column">
+          <div class="box-label">Box 1</div>
+          <div class="box-dims">🥒 Cucumber + Dill</div>
+          <div class="box-bed">
+            <div class="mini-grid">
+              <div class="mini-cell" data-tip="🌸 Petunia — Pest Deterrent"><div class="mini-plant p-petunia">Pt</div></div>
+              <div class="mini-cell" data-tip="🌸 Petunia — Pest Deterrent"><div class="mini-plant p-petunia">Pt</div></div>
+              <div class="mini-cell" data-tip="🥒 Cucumber #1 (Bush Variety)"><div class="mini-plant mini-plant-lg p-cucumber">🥒</div></div>
+              <div class="mini-cell" data-tip="🌿 Dill — Attracts Beneficials"><div class="mini-plant p-dill">Di</div></div>
+              <div class="mini-cell" data-tip="🌿 Dill — Attracts Beneficials"><div class="mini-plant p-dill">Di</div></div>
+              <div class="mini-cell" data-tip="🥒 Cucumber #2 (Bush Variety)"><div class="mini-plant mini-plant-lg p-cucumber">🥒</div></div>
+              <div class="mini-cell" data-tip="🥒 Cucumber #3 (Bush Variety)"><div class="mini-plant mini-plant-lg p-cucumber">🥒</div></div>
+              <div class="mini-cell" data-tip="🌿 Dill — Attracts Beneficials"><div class="mini-plant p-dill">Di</div></div>
+              <div class="mini-cell" data-tip="🌸 Petunia — Pest Deterrent"><div class="mini-plant p-petunia">Pt</div></div>
+              <div class="mini-cell" data-tip="🌸 Petunia — Pest Deterrent"><div class="mini-plant p-petunia">Pt</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gap-label">32″</div>
+
+        <!-- BOX 2 (Center) -->
+        <div class="box-column">
+          <div class="box-label">Box 2</div>
+          <div class="box-dims">🍓 Strawberry + Mint</div>
+          <div class="box-bed">
+            <div class="mini-grid">
+              <div class="mini-cell" data-tip="🍓 Strawberry #1 (Everbearing)"><div class="mini-plant mini-plant-lg p-strawberry">🍓</div></div>
+              <div class="mini-cell" data-tip="🍓 Strawberry #2 (Everbearing)"><div class="mini-plant mini-plant-lg p-strawberry">🍓</div></div>
+              <div class="mini-cell" data-tip="🌿 Mint — Pest Repellent (contained)"><div class="mini-plant p-mint">Mi</div></div>
+              <div class="mini-cell" data-tip="🍓 Strawberry #3 (Everbearing)"><div class="mini-plant mini-plant-lg p-strawberry">🍓</div></div>
+              <div class="mini-cell" data-tip="🍓 Strawberry #4 (Everbearing)"><div class="mini-plant mini-plant-lg p-strawberry">🍓</div></div>
+              <div class="mini-cell" data-tip="🌿 Mint — Pest Repellent (contained)"><div class="mini-plant p-mint">Mi</div></div>
+              <div class="mini-cell" data-tip="🌿 Mint — Pest Repellent (contained)"><div class="mini-plant p-mint">Mi</div></div>
+              <div class="mini-cell" data-tip="🍓 Strawberry #5 (Everbearing)"><div class="mini-plant mini-plant-lg p-strawberry">🍓</div></div>
+              <div class="mini-cell" data-tip="🍓 Strawberry #6 (Everbearing)"><div class="mini-plant mini-plant-lg p-strawberry">🍓</div></div>
+              <div class="mini-cell" data-tip="🍓 Strawberry #7 (Everbearing)"><div class="mini-plant mini-plant-lg p-strawberry">🍓</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gap-label">32″</div>
+
+        <!-- BOX 3 (North — closest to house) -->
+        <div class="box-column">
+          <div class="box-label">Box 3</div>
+          <div class="box-dims">🍆 Eggplant + Snap Peas</div>
+          <div class="box-bed">
+            <div class="mini-grid">
+              <div class="mini-cell" data-tip="Sugar Snap Pea — N-Fixer, Trellis S Edge"><div class="mini-plant p-snapPea">SP</div></div>
+              <div class="mini-cell" data-tip="Sugar Snap Pea — N-Fixer, Trellis S Edge"><div class="mini-plant p-snapPea">SP</div></div>
+              <div class="mini-cell" data-tip="🍆 Eggplant #1 (Compact Variety)"><div class="mini-plant mini-plant-lg p-eggplant">🍆</div></div>
+              <div class="mini-cell" data-tip="🌿 Green Onion — Pest Shield"><div class="mini-plant p-greenOnion">GO</div></div>
+              <div class="mini-cell" data-tip="🌿 Green Onion — Pest Shield"><div class="mini-plant p-greenOnion">GO</div></div>
+              <div class="mini-cell" data-tip="🍆 Eggplant #2 (Compact Variety)"><div class="mini-plant mini-plant-lg p-eggplant">🍆</div></div>
+              <div class="mini-cell" data-tip="🍆 Eggplant #3 (Compact Variety)"><div class="mini-plant mini-plant-lg p-eggplant">🍆</div></div>
+              <div class="mini-cell" data-tip="🌿 Green Onion — Pest Shield"><div class="mini-plant p-greenOnion">GO</div></div>
+              <div class="mini-cell" data-tip="Sugar Snap Pea — N-Fixer, Trellis S Edge"><div class="mini-plant p-snapPea">SP</div></div>
+              <div class="mini-cell" data-tip="Sugar Snap Pea — N-Fixer, Trellis S Edge"><div class="mini-plant p-snapPea">SP</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compass-w" style="writing-mode:vertical-lr; padding:0 0.5rem;">WEST →</div>
+    </div>
+    <div class="compass compass-n" style="text-align:center; margin-top:0.35rem;">── House ──<br>↓ NORTH ↓</div>
+  </div>
+</section>
+
+<!-- ══════════════════════ DETAILED BOX LAYOUTS ══════════════════════ -->
+<section class="garden-section">
+  <h2>📋 Detailed Box Plans</h2>
+  <div class="detail-boxes">
+
+    <!-- ── BOX 1: Cucumber + Dill ── -->
+    <div class="detail-card">
+      <h3>📦 Box 1 — Cucumber &amp; Dill</h3>
+      <div class="compass compass-s" style="margin-bottom:2px;">↑ S (yard)</div>
+      <div class="compass-sides">
+        <div class="compass-e">E</div>
+        <div class="detail-bed">
+          <div class="detail-grid">
+            <!-- Row 1 (South row) -->
+            <div class="cell" data-tip="🌸 Petunia — Deters cucumber beetles &amp; aphids"><div class="plant p-petunia">Pt</div></div>
+            <div class="cell" data-tip="🌸 Petunia — Deters cucumber beetles &amp; aphids"><div class="plant p-petunia">Pt</div></div>
+            <div class="cell" data-tip="🥒 Cucumber #1 — Bush variety (Spacemaster/Salad Bush)"><div class="plant plant-lg p-cucumber">🥒</div></div>
+            <div class="cell" data-tip="🌿 Dill — Attracts lacewings &amp; hoverflies to protect cucumbers"><div class="plant p-dill">Di</div></div>
+            <div class="cell" data-tip="🌿 Dill — Harvest young; let some flower for beneficials"><div class="plant p-dill">Di</div></div>
+            <!-- Row 2 (North row / house side) -->
+            <div class="cell" data-tip="🥒 Cucumber #2 — Bush variety"><div class="plant plant-lg p-cucumber">🥒</div></div>
+            <div class="cell" data-tip="🥒 Cucumber #3 — Bush variety"><div class="plant plant-lg p-cucumber">🥒</div></div>
+            <div class="cell" data-tip="🌿 Dill — Classic cucumber companion"><div class="plant p-dill">Di</div></div>
+            <div class="cell" data-tip="🌸 Petunia — Border pest deterrent"><div class="plant p-petunia">Pt</div></div>
+            <div class="cell" data-tip="🌸 Petunia — Border pest deterrent"><div class="plant p-petunia">Pt</div></div>
+          </div>
+        </div>
+        <div class="compass-w">W</div>
+      </div>
+      <div class="compass compass-n" style="margin-top:2px;">↓ N (house)</div>
+
+      <ul style="margin-top:1rem; font-size:0.88rem;">
+        <li><strong>3 Bush Cucumbers</strong> — compact varieties (Spacemaster, Salad Bush) fit the 20″ width; stagger for airflow</li>
+        <li><strong>3 Dill</strong> — classic cucumber companion; attracts lacewings &amp; hoverflies that devour cucumber beetles</li>
+        <li><strong>4 Petunias</strong> — at N &amp; S borders; sticky leaves trap aphids <em>and</em> cucumber beetles</li>
+        <li><em>Self-watering is perfect for cucumbers — they're thirsty plants that hate drying out</em></li>
+      </ul>
+    </div>
+
+    <!-- ── BOX 2: Strawberry + Mint ── -->
+    <div class="detail-card">
+      <h3>📦 Box 2 — Strawberry &amp; Mint</h3>
+      <div class="compass compass-s" style="margin-bottom:2px;">↑ S (yard)</div>
+      <div class="compass-sides">
+        <div class="compass-e">E</div>
+        <div class="detail-bed">
+          <div class="detail-grid">
+            <!-- Row 1 (South row) -->
+            <div class="cell" data-tip="🍓 Strawberry #1 — Everbearing (Albion/Seascape)"><div class="plant plant-lg p-strawberry">🍓</div></div>
+            <div class="cell" data-tip="🍓 Strawberry #2 — Everbearing"><div class="plant plant-lg p-strawberry">🍓</div></div>
+            <div class="cell" data-tip="🌿 Mint — Pest repellent (kept in check by box walls)"><div class="plant p-mint">Mi</div></div>
+            <div class="cell" data-tip="🍓 Strawberry #3 — Everbearing"><div class="plant plant-lg p-strawberry">🍓</div></div>
+            <div class="cell" data-tip="🍓 Strawberry #4 — Everbearing"><div class="plant plant-lg p-strawberry">🍓</div></div>
+            <!-- Row 2 (North row / house side) -->
+            <div class="cell" data-tip="🌿 Mint — Confuses pests with strong scent"><div class="plant p-mint">Mi</div></div>
+            <div class="cell" data-tip="🌿 Mint — Harvest frequently to keep compact"><div class="plant p-mint">Mi</div></div>
+            <div class="cell" data-tip="🍓 Strawberry #5 — Everbearing"><div class="plant plant-lg p-strawberry">🍓</div></div>
+            <div class="cell" data-tip="🍓 Strawberry #6 — Everbearing"><div class="plant plant-lg p-strawberry">🍓</div></div>
+            <div class="cell" data-tip="🍓 Strawberry #7 — Everbearing"><div class="plant plant-lg p-strawberry">🍓</div></div>
+          </div>
+        </div>
+        <div class="compass-w">W</div>
+      </div>
+      <div class="compass compass-n" style="margin-top:2px;">↓ N (house)</div>
+
+      <ul style="margin-top:1rem; font-size:0.88rem;">
+        <li><strong>7 Everbearing Strawberries</strong> — harvest June through frost; runners fill gaps naturally</li>
+        <li><strong>3 Mint</strong> — a standing box is <em>ideal</em> for mint since the walls contain its spread; deters aphids &amp; slugs</li>
+        <li><em>Self-watering + elevated = no slug highway + consistent moisture strawberries crave</em></li>
+        <li><em>Varieties:</em> Albion, Seascape, or Ozark Beauty for continuous production</li>
+      </ul>
+    </div>
+
+    <!-- ── BOX 3: Eggplant + Snap Peas ── -->
+    <div class="detail-card">
+      <h3>📦 Box 3 — Eggplant &amp; Snap Peas</h3>
+      <div class="compass compass-s" style="margin-bottom:2px;">↑ S (yard)</div>
+      <div class="compass-sides">
+        <div class="compass-e">E</div>
+        <div class="detail-bed">
+          <div class="detail-grid">
+            <!-- Row 1 (South row) -->
+            <div class="cell" data-tip="Sugar Snap Pea — Nitrogen-fixer; trellis on S edge for sun"><div class="plant p-snapPea">SP</div></div>
+            <div class="cell" data-tip="Sugar Snap Pea — Nitrogen-fixer; trellis on S edge"><div class="plant p-snapPea">SP</div></div>
+            <div class="cell" data-tip="🍆 Eggplant #1 — Compact variety (Hansel/Fairy Tale)"><div class="plant plant-lg p-eggplant">🍆</div></div>
+            <div class="cell" data-tip="🌿 Green Onion — Flea beetle deterrent"><div class="plant p-greenOnion">GO</div></div>
+            <div class="cell" data-tip="🌿 Green Onion — Continuous harvest; pest shield"><div class="plant p-greenOnion">GO</div></div>
+            <!-- Row 2 (North row / house side) -->
+            <div class="cell" data-tip="🍆 Eggplant #2 — Compact variety"><div class="plant plant-lg p-eggplant">🍆</div></div>
+            <div class="cell" data-tip="🍆 Eggplant #3 — Compact variety"><div class="plant plant-lg p-eggplant">🍆</div></div>
+            <div class="cell" data-tip="🌿 Green Onion — Allium pest barrier"><div class="plant p-greenOnion">GO</div></div>
+            <div class="cell" data-tip="Sugar Snap Pea — Spring crop before eggplant fills in"><div class="plant p-snapPea">SP</div></div>
+            <div class="cell" data-tip="Sugar Snap Pea — Spring crop; succeeded by fall peas"><div class="plant p-snapPea">SP</div></div>
+          </div>
+        </div>
+        <div class="compass-w">W</div>
+      </div>
+      <div class="compass compass-n" style="margin-top:2px;">↓ N (house)</div>
+
+      <ul style="margin-top:1rem; font-size:0.88rem;">
+        <li><strong>3 Compact Eggplants</strong> — Hansel, Fairy Tale, or Patio Baby fit 20″ width easily</li>
+        <li><strong>4 Sugar Snap Peas</strong> — trellis at S &amp; N edges; nitrogen-fixers that <em>feed</em> the eggplants; spring crop finishes before eggplant peaks</li>
+        <li><strong>3 Green Onions</strong> — allium scent deters eggplant's nemesis: flea beetles</li>
+        <li><em>Eggplant thrives in self-watering boxes — loves consistent warmth and moisture</em></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════ LEGEND ══════════════════════ -->
+<section class="garden-section">
+  <h2>🏷️ Plant Legend</h2>
+  <div class="legend-grid">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--cucumber);">🥒</div>
+      <div class="legend-info"><strong>Bush Cucumber</strong><small>3 plants · Box 1</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--dill);">Di</div>
+      <div class="legend-info"><strong>Dill</strong><small>3 plants · Box 1</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--petunia);">Pt</div>
+      <div class="legend-info"><strong>Petunia</strong><small>4 plants · Box 1 borders</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--strawberry);">🍓</div>
+      <div class="legend-info"><strong>Strawberry</strong><small>7 plants · Box 2</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--mint);">Mi</div>
+      <div class="legend-info"><strong>Mint</strong><small>3 plants · Box 2</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--eggplant);">🍆</div>
+      <div class="legend-info"><strong>Eggplant</strong><small>3 plants · Box 3</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--snapPea);">SP</div>
+      <div class="legend-info"><strong>Sugar Snap Pea</strong><small>4 plants · Box 3</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--greenOnion);">GO</div>
+      <div class="legend-info"><strong>Green Onion</strong><small>3 plants · Box 3</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ COMPANION BENEFITS ══════════════════════ -->
+<section class="garden-section">
+  <h2>🤝 Companion Planting Benefits</h2>
+  <div style="overflow-x:auto;">
+    <table class="companion-table">
+      <thead>
+        <tr><th>Pairing</th><th>Why It Works</th><th>Benefit</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Cucumber + Dill</strong></td>
+          <td>Dill attracts predatory wasps and lacewings that devour cucumber beetles and aphids. Classic companion pairing.</td>
+          <td>Pest Control · Pollinators</td>
+        </tr>
+        <tr>
+          <td><strong>Cucumber + Petunia</strong></td>
+          <td>Petunia's sticky trichomes physically trap cucumber beetles and aphids. Also deters squash bugs.</td>
+          <td>Pest Control</td>
+        </tr>
+        <tr>
+          <td><strong>Strawberry + Mint</strong></td>
+          <td>Mint's strong volatile oils confuse slugs, aphids, and spider mites. Standing box contains mint's invasive spread.</td>
+          <td>Pest Control</td>
+        </tr>
+        <tr>
+          <td><strong>Eggplant + Green Onion</strong></td>
+          <td>Allium compounds repel flea beetles — eggplant's #1 pest. Low-profile onions don't compete for light.</td>
+          <td>Pest Control</td>
+        </tr>
+        <tr>
+          <td><strong>Eggplant + Snap Peas</strong></td>
+          <td>Peas fix nitrogen that feeds heavy-feeding eggplant. Spring peas finish before eggplant needs full space in summer.</td>
+          <td>Soil Health · Succession</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════ PLANTING CALENDAR ══════════════════════ -->
+<section class="garden-section">
+  <h2>📅 Planting Calendar</h2>
+  <div style="overflow-x:auto;">
+    <div class="cal-grid">
+      <div class="cal-header">Plant</div>
+      <div class="cal-header">Feb</div>
+      <div class="cal-header">Mar</div>
+      <div class="cal-header">Apr</div>
+      <div class="cal-header">May</div>
+      <div class="cal-header">Jun</div>
+      <div class="cal-header">Jul</div>
+      <div class="cal-header">Aug</div>
+      <div class="cal-header">Sep</div>
+
+      <div class="cal-plant">🥒 Cucumber</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-indoor">Indoor Start</span></div>
+      <div class="cal-cell"><span class="cal-active cal-transplant">Transplant</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest →</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Last Pick</span></div>
+
+      <div class="cal-plant">🌿 Dill</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Direct Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Sow Again</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Seed</span></div>
+      <div class="cal-cell"></div>
+
+      <div class="cal-plant">🌸 Petunia</div>
+      <div class="cal-cell"><span class="cal-active cal-indoor">Indoor Start</span></div>
+      <div class="cal-cell"><span class="cal-active cal-indoor">Indoor</span></div>
+      <div class="cal-cell"><span class="cal-active cal-transplant">Transplant</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Blooming</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Blooming</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Blooming</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Blooming</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Blooming</span></div>
+
+      <div class="cal-plant">🍓 Strawberry</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-transplant">Plant</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest →</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+
+      <div class="cal-plant">🌿 Mint</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-transplant">Plant</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+
+      <div class="cal-plant">🍆 Eggplant</div>
+      <div class="cal-cell"><span class="cal-active cal-indoor">Indoor Start</span></div>
+      <div class="cal-cell"><span class="cal-active cal-indoor">Indoor</span></div>
+      <div class="cal-cell"><span class="cal-active cal-transplant">Transplant</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest →</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Last Pick</span></div>
+
+      <div class="cal-plant">🫛 Sugar Snap Pea</div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Direct Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Fall Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+
+      <div class="cal-plant">🧅 Green Onion</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Direct Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Sow Again</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CARE TIPS ══════════════════════ -->
+<section class="garden-section">
+  <h2>🧑‍🌾 Standing Box Care Tips</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h3>💧 Self-Watering Advantage</h3>
+      <ul>
+        <li>Fill the reservoir every 2–3 days in summer heat; the wicking system keeps roots consistently moist</li>
+        <li>Cucumbers and strawberries especially benefit — inconsistent watering causes bitter cucumbers and deformed berries</li>
+        <li>Add a dilute liquid fertilizer to the reservoir every 2 weeks during peak production</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>📦 Box-Specific Advice</h3>
+      <ul>
+        <li><strong>Box 1:</strong> Let 1 dill bolt fully — the flowers are the most beneficial insect attractors</li>
+        <li><strong>Box 2:</strong> Pinch first strawberry flowers for 2 weeks to build strong roots, then let them fruit all season</li>
+        <li><strong>Box 3:</strong> Snap peas trellis up a small stake at each end; cut at soil line when done to leave nitrogen-rich roots in place</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>🌡️ Elevation Benefit</h3>
+      <ul>
+        <li>Standing boxes warm up faster in spring — plant 1–2 weeks earlier than ground beds</li>
+        <li>Elevated boxes have far fewer slug and soil-borne disease issues</li>
+        <li>The 32″ gap between boxes ensures good airflow — reduces mildew risk on cucumbers</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SHOPPING LIST ══════════════════════ -->
+<section class="garden-section">
+  <h2>📦 Shopping List</h2>
+  <div style="overflow-x:auto;">
+    <table class="companion-table">
+      <thead>
+        <tr><th>Plant</th><th>Qty</th><th>Box</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>🥒 Bush Cucumber</td><td><strong>3</strong></td><td>Box 1</td><td>Spacemaster or Salad Bush — compact varieties</td></tr>
+        <tr><td>🌿 Dill</td><td><strong>3</strong></td><td>Box 1</td><td>Bouquet or Fernleaf variety; direct sow from seed</td></tr>
+        <tr><td>🌸 Petunia</td><td><strong>4</strong></td><td>Box 1</td><td>Any variety — sticky leaves trap cucumber beetles</td></tr>
+        <tr><td>🍓 Everbearing Strawberry</td><td><strong>7</strong></td><td>Box 2</td><td>Albion, Seascape, or Ozark Beauty</td></tr>
+        <tr><td>🌿 Mint</td><td><strong>3</strong></td><td>Box 2</td><td>Spearmint or chocolate mint; box walls contain spread</td></tr>
+        <tr><td>🍆 Compact Eggplant</td><td><strong>3</strong></td><td>Box 3</td><td>Hansel, Fairy Tale, or Patio Baby</td></tr>
+        <tr><td>🫛 Sugar Snap Pea</td><td><strong>4</strong></td><td>Box 3</td><td>Sugar Snap or Sugar Ann; provide small stakes</td></tr>
+        <tr><td>🧅 Green Onion</td><td><strong>3</strong></td><td>Box 3</td><td>Evergreen Hardy White from seed or sets</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.82rem; color:#8D6E63; margin-top:0.75rem;"><strong>Total:</strong> 30 plants across 3 boxes — 8 species, all new crops not in the ground box or greens box.</p>
+</section>
+
+<!-- ══════════════════════ DESIGN PRINCIPLES ══════════════════════ -->
+<section class="garden-section">
+  <h2>💡 Design Principles</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h3>🔀 Variety Strategy</h3>
+      <ul>
+        <li><strong>Zero overlap</strong> with the 8×16 ground box (tomatoes, peppers, basil, beans, carrots, etc.)</li>
+        <li><strong>Zero overlap</strong> with the greens box (lettuce, spinach, kale)</li>
+        <li>8 new species: cucumber, dill, petunia, strawberry, mint, eggplant, snap peas, green onion</li>
+        <li>Mix of fruits, vegetables, herbs &amp; flowers for maximum diversity</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>📐 Why This Layout</h3>
+      <ul>
+        <li><strong>Box 1 (South):</strong> Cucumbers get max sun being furthest from house; 32″ gap to Box 2 ensures airflow</li>
+        <li><strong>Box 2 (Center):</strong> Strawberries are low-profile; no shading concerns in any direction</li>
+        <li><strong>Box 3 (North):</strong> Eggplant loves reflected warmth from the house wall; snap peas at edges form a living trellis</li>
+        <li>All boxes oriented long-side E–W to maximize sun exposure on both 20″ faces</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,969 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raised Bed Planting Plan — 4×8 ft with Divider</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --broccoli: #2E7D32;
+      --cauliflower: #B0BEC5;
+      --beet: #880E4F;
+      --turnip: #AB47BC;
+      --bok-choy: #558B2F;
+      --kohlrabi: #7E57C2;
+      --radish: #EC407A;
+      --greenOnion: #8BC34A;
+      --chamomile: #FFD600;
+      --zucchini: #558B2F;
+      --garlic: #8E99A4;
+      --soil: #4E342E;
+      --soil-light: #6D4C41;
+      --wood: #795548;
+      --wood-dark: #5D4037;
+      --bg: #FAF8F5;
+      --text: #2C1810;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 1.5rem;
+      line-height: 1.6;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid #E8E0D8;
+    }
+    header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--soil);
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.02em;
+    }
+    header h1 span { color: #388E3C; }
+    header .subtitle {
+      font-size: 1rem;
+      color: #8D6E63;
+      font-weight: 400;
+    }
+    .specs {
+      display: flex;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-top: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .spec {
+      background: #EFEBE9;
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--soil);
+    }
+
+    .garden-section {
+      margin-bottom: 2.5rem;
+    }
+    .garden-section h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--soil);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* ── OVERVIEW LAYOUT ── */
+    .overview-wrapper {
+      position: relative;
+      max-width: 400px;
+      margin: 0 auto;
+      padding: 1rem 0;
+    }
+    .compass { font-weight: 600; color: var(--soil); font-size: 0.85rem; text-align: center; }
+    .compass-n { margin-bottom: 0.35rem; }
+    .compass-s { margin-top: 0.35rem; }
+    .compass-sides {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .compass-w, .compass-e {
+      writing-mode: vertical-lr;
+      font-weight: 600;
+      color: var(--soil);
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 1.5rem;
+    }
+    .compass-w { transform: rotate(180deg); }
+
+    .dim-label {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #A1887F;
+      font-weight: 500;
+    }
+
+    /* ── THE GARDEN BED ── */
+    .garden-bed {
+      border: 6px solid var(--wood);
+      border-radius: 6px;
+      background: var(--soil);
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15), inset 0 0 30px rgba(0,0,0,0.2);
+      flex: 1;
+    }
+    .bed-inner {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Two halves separated by divider */
+    .bed-half {
+      padding: 3px;
+    }
+    .bed-divider {
+      height: 6px;
+      background: var(--wood-dark);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.4);
+      position: relative;
+    }
+    .bed-divider::after {
+      content: '── divider ──';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.55rem;
+      color: #D7CCC8;
+      white-space: nowrap;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Grid: 4 cols × 4 rows per half (4 ft E–W × 4 ft N–S) */
+    .grid-half {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      aspect-ratio: 1;
+      gap: 2px;
+    }
+
+    .cell {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      cursor: default;
+      min-height: 0;
+    }
+    .cell:hover {
+      transform: scale(1.12);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      z-index: 10;
+    }
+    .cell[data-tip]:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #3E2723;
+      color: #FFF;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      white-space: nowrap;
+      z-index: 100;
+      pointer-events: none;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+
+    .plant {
+      width: 72%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(0.6rem, 2vw, 1rem);
+      font-weight: 600;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+    .plant-lg {
+      width: 88%;
+      font-size: clamp(0.7rem, 2.2vw, 1.15rem);
+    }
+
+    /* Zone backgrounds */
+    .zone-deep { background: rgba(46,125,50,0.10); }
+    .zone-shallow { background: rgba(124,179,66,0.12); }
+
+    /* Plant colors */
+    .p-broccoli   { background: var(--broccoli); }
+    .p-cauliflower { background: var(--cauliflower); color: #37474F; text-shadow: none; }
+    .p-beet       { background: var(--beet); }
+    .p-turnip     { background: var(--turnip); }
+    .p-bok-choy   { background: var(--bok-choy); }
+    .p-kohlrabi   { background: var(--kohlrabi); }
+    .p-radish     { background: var(--radish); }
+    .p-greenOnion { background: var(--greenOnion); }
+    .p-chamomile  { background: var(--chamomile); color: #5D4037; text-shadow: none; }
+    .p-zucchini   { background: var(--zucchini); }
+    .p-garlic     { background: var(--garlic); }
+
+    /* ── DETAIL CARDS ── */
+    .detail-boxes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .detail-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #E8E0D8;
+    }
+    .detail-card h3 {
+      font-size: 1.05rem;
+      color: var(--soil);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid #E8E0D8;
+    }
+
+    .detail-bed {
+      border: 5px solid var(--wood);
+      border-radius: 6px;
+      background: var(--soil);
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.1), inset 0 0 20px rgba(0,0,0,0.2);
+      max-width: 280px;
+      margin: 0 auto 1rem;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      aspect-ratio: 1;
+      gap: 2px;
+      padding: 3px;
+    }
+
+    .depth-badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+    .depth-deep { background: #E8F5E9; color: #2E7D32; }
+    .depth-shallow { background: #F1F8E9; color: #558B2F; }
+
+    /* ── LEGEND ── */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 0.6rem;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.75rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .legend-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+    .legend-info { display: flex; flex-direction: column; }
+    .legend-info strong { font-size: 0.85rem; }
+    .legend-info small { font-size: 0.72rem; color: #8D6E63; }
+
+    /* ── TABLES ── */
+    .companion-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .companion-table th {
+      background: #EFEBE9;
+      padding: 0.6rem 0.75rem;
+      text-align: left;
+      font-weight: 600;
+      color: var(--soil);
+      border-bottom: 2px solid #D7CCC8;
+    }
+    .companion-table td {
+      padding: 0.55rem 0.75rem;
+      border-bottom: 1px solid #EFEBE9;
+    }
+    .companion-table tr:hover td { background: #FFF8E1; }
+
+    /* ── TIP CARDS ── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .tip-card {
+      background: white;
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border: 1px solid #E8E0D8;
+    }
+    .tip-card h3 {
+      font-size: 1rem;
+      color: var(--soil);
+      margin-bottom: 0.6rem;
+    }
+    .tip-card li {
+      margin-bottom: 0.4rem;
+      margin-left: 1.2rem;
+      font-size: 0.88rem;
+    }
+
+    /* ── CALENDAR ── */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: 130px repeat(8, 1fr);
+      gap: 2px;
+      font-size: 0.72rem;
+      background: #EFEBE9;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .cal-header {
+      background: var(--soil);
+      color: white;
+      padding: 0.5rem 0.35rem;
+      text-align: center;
+      font-weight: 600;
+    }
+    .cal-plant {
+      background: white;
+      padding: 0.4rem 0.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .cal-cell {
+      background: white;
+      padding: 0.3rem 0.2rem;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cal-active {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.65rem;
+    }
+    .cal-indoor    { background: #E8EAF6; color: #283593; }
+    .cal-direct    { background: #E8F5E9; color: #2E7D32; }
+    .cal-transplant { background: #FFF3E0; color: #E65100; }
+    .cal-harvest   { background: #FCE4EC; color: #C62828; }
+
+    @media print {
+      body { padding: 0.5rem; max-width: 100%; }
+      .cell:hover { transform: none; box-shadow: none; }
+      .tip-card, .detail-card, .legend-item { break-inside: avoid; }
+    }
+
+    @media (max-width: 650px) {
+      body { padding: 0.75rem; }
+      header h1 { font-size: 1.5rem; }
+      .detail-boxes { grid-template-columns: 1fr; }
+    }
+
+    /* ── NAV BAR ── */
+    .garden-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      padding: 0.75rem;
+      background: #EFEBE9;
+      border-radius: 12px;
+    }
+    .garden-nav a {
+      text-decoration: none;
+      padding: 0.45rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--soil);
+      background: white;
+      border: 1px solid #D7CCC8;
+      transition: all 0.15s ease;
+    }
+    .garden-nav a:hover {
+      background: #4E342E;
+      color: white;
+      border-color: #4E342E;
+    }
+    .garden-nav a.active {
+      background: #388E3C;
+      color: white;
+      border-color: #388E3C;
+    }
+
+    @media print {
+      .garden-nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV BAR ── -->
+<nav class="garden-nav">
+  <a href="garden-plan.html">🌱 Garden Box</a>
+  <a href="standing-boxes-plan.html">📦 Standing Boxes</a>
+  <a href="raised-bed-plan.html" class="active">🥬 Raised Bed</a>
+  <a href="shopping-list.html">🛒 Shopping List</a>
+</nav>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header>
+  <h1>🥬 Raised Bed <span>Planting Plan</span></h1>
+  <p class="subtitle">4 × 8 ft raised bed with center divider — brassicas &amp; root vegetables</p>
+  <div class="specs">
+    <span class="spec">📐 4 ft × 8 ft</span>
+    <span class="spec">🧱 Raised Bed</span>
+    <span class="spec">📏 South: 12″ deep · North: 8″ deep</span>
+    <span class="spec">🧭 Long side N–S</span>
+    <span class="spec">☀️ Full Sun</span>
+  </div>
+</header>
+
+<!-- ══════════════════════ OVERVIEW LAYOUT ══════════════════════ -->
+<section class="garden-section">
+  <h2>🗺️ Bed Overview — View from Above</h2>
+
+  <div class="overview-wrapper">
+    <div class="compass compass-n">⬆ NORTH — House Side</div>
+    <div class="dim-label">← — 4 ft — →</div>
+
+    <div class="compass-sides">
+      <div class="compass-w">WEST</div>
+
+      <div class="garden-bed">
+        <div class="bed-inner">
+
+          <!-- NORTH HALF — 8" deep (shallow brassicas & companions) -->
+          <div class="bed-half">
+            <div class="dim-label" style="color:#A1887F; font-size:0.65rem; margin-bottom:2px;">North Half — 8″ deep</div>
+            <div class="grid-half">
+              <!-- Row 1 (North edge) -->
+              <div class="cell zone-shallow" data-tip="🥬 Bok Choy — Compact (Joi Choi)"><div class="plant p-bok-choy">BC</div></div>
+              <div class="cell zone-shallow" data-tip="🌼 Chamomile — Pest deterrent &amp; pollinator"><div class="plant p-chamomile">Ch</div></div>
+              <div class="cell zone-shallow" data-tip="🥬 Bok Choy — Compact (Mei Qing)"><div class="plant p-bok-choy">BC</div></div>
+              <div class="cell zone-shallow" data-tip="🌼 Chamomile — Brassica companion"><div class="plant p-chamomile">Ch</div></div>
+              <!-- Row 2 -->
+              <div class="cell zone-shallow" data-tip="🟣 Kohlrabi — Purple Vienna"><div class="plant p-kohlrabi">Ko</div></div>
+              <div class="cell zone-shallow" data-tip="🧅 Green Onion — Pest deterrent"><div class="plant p-greenOnion">GO</div></div>
+              <div class="cell zone-shallow" data-tip="🟣 Kohlrabi — White Vienna"><div class="plant p-kohlrabi">Ko</div></div>
+              <div class="cell zone-shallow" data-tip="🧅 Green Onion — Pest deterrent"><div class="plant p-greenOnion">GO</div></div>
+              <!-- Row 3 -->
+              <div class="cell zone-shallow" data-tip="🌱 Radish — Cherry Belle"><div class="plant p-radish">Ra</div></div>
+              <div class="cell zone-shallow" data-tip="🥬 Bok Choy — Baby variety"><div class="plant p-bok-choy">BC</div></div>
+              <div class="cell zone-shallow" data-tip="🌱 Radish — French Breakfast"><div class="plant p-radish">Ra</div></div>
+              <div class="cell zone-shallow" data-tip="🟣 Kohlrabi — Early White"><div class="plant p-kohlrabi">Ko</div></div>
+              <!-- Row 4 (near divider) -->
+              <div class="cell zone-shallow" data-tip="🧄 Garlic — Softneck variety"><div class="plant p-garlic">🧄</div></div>
+              <div class="cell zone-shallow" data-tip="🌱 Radish — Watermelon radish"><div class="plant p-radish">Ra</div></div>
+              <div class="cell zone-shallow" data-tip="🧄 Garlic — Hardneck variety"><div class="plant p-garlic">🧄</div></div>
+              <div class="cell zone-shallow" data-tip="🥬 Bok Choy — Compact variety"><div class="plant p-bok-choy">BC</div></div>
+            </div>
+          </div>
+
+          <!-- DIVIDER -->
+          <div class="bed-divider"></div>
+
+          <!-- SOUTH HALF — 12" deep (deep-rooted brassicas & roots) -->
+          <div class="bed-half">
+            <div class="dim-label" style="color:#A1887F; font-size:0.65rem; margin-bottom:2px;">South Half — 12″ deep</div>
+            <div class="grid-half">
+              <!-- Row 1 (near divider) -->
+              <div class="cell zone-deep" data-tip="🫒 Beet — Detroit Dark Red"><div class="plant p-beet">Bt</div></div>
+              <div class="cell zone-deep" data-tip="🥦 Cauliflower — Snowball"><div class="plant plant-lg p-cauliflower">Cf</div></div>
+              <div class="cell zone-deep" data-tip="🫒 Beet — Golden Beet"><div class="plant p-beet">Bt</div></div>
+              <div class="cell zone-deep" data-tip="🟣 Turnip — Purple Top White Globe"><div class="plant p-turnip">Tu</div></div>
+              <!-- Row 2 -->
+              <div class="cell zone-deep" data-tip="🥦 Broccoli — Calabrese"><div class="plant plant-lg p-broccoli">Br</div></div>
+              <div class="cell zone-deep" data-tip="🟣 Turnip — Tokyo Cross"><div class="plant p-turnip">Tu</div></div>
+              <div class="cell zone-deep" data-tip="🥦 Broccoli — De Cicco"><div class="plant plant-lg p-broccoli">Br</div></div>
+              <div class="cell zone-deep" data-tip="🫒 Beet — Chioggia"><div class="plant p-beet">Bt</div></div>
+              <!-- Row 3 -->
+              <div class="cell zone-deep" data-tip="🟣 Turnip — Hakurei (salad turnip)"><div class="plant p-turnip">Tu</div></div>
+              <div class="cell zone-deep" data-tip="🥦 Broccoli — Waltham 29"><div class="plant plant-lg p-broccoli">Br</div></div>
+              <div class="cell zone-deep" data-tip="🫒 Beet — Cylindra"><div class="plant p-beet">Bt</div></div>
+              <div class="cell zone-deep" data-tip="🥦 Cauliflower — Graffiti (purple)"><div class="plant plant-lg p-cauliflower">Cf</div></div>
+              <!-- Row 4 (South edge) -->
+              <div class="cell zone-deep" data-tip="🥦 Broccoli — Green Magic"><div class="plant plant-lg p-broccoli">Br</div></div>
+              <div class="cell zone-deep" data-tip="🟣 Turnip — Golden Globe"><div class="plant p-turnip">Tu</div></div>
+              <div class="cell zone-deep" data-tip="🥒 Zucchini — Black Beauty (compact)"><div class="plant plant-lg p-zucchini">Zu</div></div>
+              <div class="cell zone-deep" data-tip="🥒 Zucchini — Patio Star (bush type)"><div class="plant plant-lg p-zucchini">Zu</div></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="compass-e">EAST</div>
+    </div>
+
+    <div class="dim-label">← — 4 ft — →</div>
+    <div class="compass compass-s">⬇ SOUTH — Yard Side</div>
+  </div>
+</section>
+
+<!-- ══════════════════════ DETAILED HALF PLANS ══════════════════════ -->
+<section class="garden-section">
+  <h2>📋 Detailed Half Plans</h2>
+  <div class="detail-boxes">
+
+    <!-- ── SOUTH HALF: 12" Deep ── -->
+    <div class="detail-card">
+      <h3>📦 South Half — Brassicas &amp; Roots <span class="depth-badge depth-deep">12″ deep</span></h3>
+      <div class="compass compass-n" style="margin-bottom:2px; font-size:0.75rem;">↑ toward divider</div>
+      <div class="detail-bed">
+        <div class="detail-grid">
+          <!-- Row 1 (near divider) -->
+          <div class="cell zone-deep" data-tip="🫒 Beet — Detroit Dark Red"><div class="plant p-beet">Bt</div></div>
+          <div class="cell zone-deep" data-tip="🥦 Cauliflower — Snowball"><div class="plant plant-lg p-cauliflower">Cf</div></div>
+          <div class="cell zone-deep" data-tip="🫒 Beet — Golden Beet"><div class="plant p-beet">Bt</div></div>
+          <div class="cell zone-deep" data-tip="🟣 Turnip — Purple Top White Globe"><div class="plant p-turnip">Tu</div></div>
+          <!-- Row 2 -->
+          <div class="cell zone-deep" data-tip="🥦 Broccoli — Calabrese"><div class="plant plant-lg p-broccoli">Br</div></div>
+          <div class="cell zone-deep" data-tip="🟣 Turnip — Tokyo Cross"><div class="plant p-turnip">Tu</div></div>
+          <div class="cell zone-deep" data-tip="🥦 Broccoli — De Cicco"><div class="plant plant-lg p-broccoli">Br</div></div>
+          <div class="cell zone-deep" data-tip="🫒 Beet — Chioggia"><div class="plant p-beet">Bt</div></div>
+          <!-- Row 3 -->
+          <div class="cell zone-deep" data-tip="🟣 Turnip — Hakurei (salad turnip)"><div class="plant p-turnip">Tu</div></div>
+          <div class="cell zone-deep" data-tip="🥦 Broccoli — Waltham 29"><div class="plant plant-lg p-broccoli">Br</div></div>
+          <div class="cell zone-deep" data-tip="🫒 Beet — Cylindra"><div class="plant p-beet">Bt</div></div>
+          <div class="cell zone-deep" data-tip="🥦 Cauliflower — Graffiti (purple)"><div class="plant plant-lg p-cauliflower">Cf</div></div>
+          <!-- Row 4 (South edge) -->
+          <div class="cell zone-deep" data-tip="🥦 Broccoli — Green Magic"><div class="plant plant-lg p-broccoli">Br</div></div>
+          <div class="cell zone-deep" data-tip="🟣 Turnip — Golden Globe"><div class="plant p-turnip">Tu</div></div>
+          <div class="cell zone-deep" data-tip="🥒 Zucchini — Black Beauty (compact)"><div class="plant plant-lg p-zucchini">Zu</div></div>
+          <div class="cell zone-deep" data-tip="🥒 Zucchini — Patio Star (bush type)"><div class="plant plant-lg p-zucchini">Zu</div></div>
+        </div>
+      </div>
+
+      <ul style="margin-top:1rem; font-size:0.88rem;">
+        <li><strong>4 Broccoli</strong> — Calabrese, De Cicco, Waltham 29, Green Magic; side-shoot varieties extend harvest</li>
+        <li><strong>2 Cauliflower</strong> — Snowball, Graffiti (purple); needs deep consistent moisture</li>
+        <li><strong>4 Beets</strong> — Detroit Dark Red, Golden, Chioggia, Cylindra; roots need 10–12″ depth</li>
+        <li><strong>4 Turnips</strong> — Purple Top, Tokyo Cross, Hakurei, Golden Globe; eat roots &amp; greens</li>
+        <li><strong>2 Zucchini</strong> — Black Beauty &amp; Patio Star (bush types); on south edge for max sun &amp; airflow</li>
+        <li><em>12″ depth is ideal for brassica taproots, root vegetables, and zucchini’s deep root system</em></li>
+      </ul>
+    </div>
+
+    <!-- ── NORTH HALF: 8" Shallow ── -->
+    <div class="detail-card">
+      <h3>📦 North Half — Compact Crops <span class="depth-badge depth-shallow">8″ deep</span></h3>
+      <div class="compass compass-n" style="margin-bottom:2px; font-size:0.75rem;">↑ N (house)</div>
+      <div class="detail-bed">
+        <div class="detail-grid">
+          <!-- Row 1 (North edge) -->
+          <div class="cell zone-shallow" data-tip="🥬 Bok Choy — Compact (Joi Choi)"><div class="plant p-bok-choy">BC</div></div>
+          <div class="cell zone-shallow" data-tip="🌼 Chamomile — Pest deterrent &amp; pollinator"><div class="plant p-chamomile">Ch</div></div>
+          <div class="cell zone-shallow" data-tip="🥬 Bok Choy — Compact (Mei Qing)"><div class="plant p-bok-choy">BC</div></div>
+          <div class="cell zone-shallow" data-tip="🌼 Chamomile — Brassica companion"><div class="plant p-chamomile">Ch</div></div>
+          <!-- Row 2 -->
+          <div class="cell zone-shallow" data-tip="🟣 Kohlrabi — Purple Vienna"><div class="plant p-kohlrabi">Ko</div></div>
+          <div class="cell zone-shallow" data-tip="🧅 Green Onion — Pest deterrent"><div class="plant p-greenOnion">GO</div></div>
+          <div class="cell zone-shallow" data-tip="🟣 Kohlrabi — White Vienna"><div class="plant p-kohlrabi">Ko</div></div>
+          <div class="cell zone-shallow" data-tip="🧅 Green Onion — Pest deterrent"><div class="plant p-greenOnion">GO</div></div>
+          <!-- Row 3 -->
+          <div class="cell zone-shallow" data-tip="🌱 Radish — Cherry Belle"><div class="plant p-radish">Ra</div></div>
+          <div class="cell zone-shallow" data-tip="🥬 Bok Choy — Baby variety"><div class="plant p-bok-choy">BC</div></div>
+          <div class="cell zone-shallow" data-tip="🌱 Radish — French Breakfast"><div class="plant p-radish">Ra</div></div>
+          <div class="cell zone-shallow" data-tip="🟣 Kohlrabi — Early White"><div class="plant p-kohlrabi">Ko</div></div>
+          <!-- Row 4 (near divider) -->
+          <div class="cell zone-shallow" data-tip="🧄 Garlic — Softneck variety"><div class="plant p-garlic">🧄</div></div>
+          <div class="cell zone-shallow" data-tip="🌱 Radish — Watermelon radish"><div class="plant p-radish">Ra</div></div>
+          <div class="cell zone-shallow" data-tip="🧄 Garlic — Hardneck variety"><div class="plant p-garlic">🧄</div></div>
+          <div class="cell zone-shallow" data-tip="🥬 Bok Choy — Compact variety"><div class="plant p-bok-choy">BC</div></div>
+        </div>
+      </div>
+
+      <ul style="margin-top:1rem; font-size:0.88rem;">
+        <li><strong>4 Bok Choy</strong> — Joi Choi, Mei Qing, Baby; fast 45-day crop, spring + fall plantings</li>
+        <li><strong>3 Kohlrabi</strong> — Purple Vienna, White Vienna, Early White; bulb forms above soil, only needs 6–8″</li>
+        <li><strong>3 Radish</strong> — Cherry Belle, French Breakfast, Watermelon; 25-day harvest opens space for succession</li>
+        <li><strong>2 Green Onion</strong> — allium scent deters cabbage moths and aphids targeting brassicas</li>
+        <li><strong>2 Garlic</strong> — softneck &amp; hardneck; powerful pest deterrent, allium scent protects brassicas</li>
+        <li><strong>2 Chamomile</strong> — attracts beneficial wasps; improves brassica flavor; pollinator magnet</li>
+        <li><em>8″ depth is plenty — bok choy, kohlrabi, radish &amp; garlic all have compact root systems</em></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════ LEGEND ══════════════════════ -->
+<section class="garden-section">
+  <h2>🏷️ Plant Legend</h2>
+  <div class="legend-grid">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--broccoli);">Br</div>
+      <div class="legend-info"><strong>Broccoli</strong><small>4 plants · South half (12″)</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--cauliflower);">Cf</div>
+      <div class="legend-info"><strong>Cauliflower</strong><small>2 plants · South half (12″)</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--beet);">Bt</div>
+      <div class="legend-info"><strong>Beets</strong><small>4 plants · South half (12″)</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--turnip);">Tu</div>
+      <div class="legend-info"><strong>Turnips</strong><small>4 plants · South half (12″)</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--zucchini);">Zu</div>
+      <div class="legend-info"><strong>Zucchini</strong><small>2 plants · South half (12″)</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--bok-choy);">BC</div>
+      <div class="legend-info"><strong>Bok Choy</strong><small>4 plants · North half (8″)</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--kohlrabi);">Ko</div>
+      <div class="legend-info"><strong>Kohlrabi</strong><small>3 plants · North half (8″)</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--radish);">Ra</div>
+      <div class="legend-info"><strong>Radish</strong><small>3 plants · North half (8″)</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--greenOnion);">GO</div>
+      <div class="legend-info"><strong>Green Onion</strong><small>2 plants · North half (8″)</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--garlic);">🧄</div>
+      <div class="legend-info"><strong>Garlic</strong><small>2 plants · North half (8″)</small></div>
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:var(--chamomile);">Ch</div>
+      <div class="legend-info"><strong>Chamomile</strong><small>2 plants · North half (8″)</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ COMPANION BENEFITS ══════════════════════ -->
+<section class="garden-section">
+  <h2>🤝 Companion Planting Benefits</h2>
+  <div style="overflow-x:auto;">
+    <table class="companion-table">
+      <thead>
+        <tr><th>Pairing</th><th>Why It Works</th><th>Benefit</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Broccoli + Beets</strong></td>
+          <td>Beets loosen deep soil and occupy a different root zone. Both are cool-season crops with similar watering needs.</td>
+          <td>Soil Health · Space Efficiency</td>
+        </tr>
+        <tr>
+          <td><strong>Broccoli + Chamomile</strong></td>
+          <td>Chamomile attracts parasitic wasps that prey on cabbage worms — broccoli's worst pest. Also said to improve brassica flavor.</td>
+          <td>Pest Control · Pollinators</td>
+        </tr>
+        <tr>
+          <td><strong>Cauliflower + Turnips</strong></td>
+          <td>Turnips and cauliflower are both brassicas but use different soil layers — turnip roots go deep while cauliflower feeds at medium depth.</td>
+          <td>Space Efficiency · Root Zones</td>
+        </tr>
+        <tr>
+          <td><strong>Bok Choy + Green Onion</strong></td>
+          <td>Allium scent confuses cabbage moths and flea beetles that target bok choy. Low-profile onions don't compete for space.</td>
+          <td>Pest Control</td>
+        </tr>
+        <tr>
+          <td><strong>Kohlrabi + Garlic</strong></td>
+          <td>Garlic's strong allium compounds deter aphids and cabbage loopers. Both are compact, shallow-rooted crops.</td>
+          <td>Pest Control · Space Efficiency</td>
+        </tr>
+        <tr>
+          <td><strong>Radish + Broccoli</strong></td>
+          <td>Radishes are harvested in 25 days, loosening soil and marking rows before broccoli fills in. Classic trap crop for flea beetles.</td>
+          <td>Succession · Pest Trap</td>
+        </tr>
+        <tr>
+          <td><strong>Zucchini + Beets</strong></td>
+          <td>Beets' compact root zone won't compete with zucchini's spreading roots. Zucchini leaves shade the soil, reducing beet bolting.</td>
+          <td>Space Efficiency · Microclimate</td>
+        </tr>
+        <tr>
+          <td><strong>Garlic + Bok Choy</strong></td>
+          <td>Garlic's strong scent repels cabbage moths, flea beetles, and aphids that target bok choy. Plant near north half brassicas.</td>
+          <td>Pest Control</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════ PLANTING CALENDAR ══════════════════════ -->
+<section class="garden-section">
+  <h2>📅 Planting Calendar</h2>
+  <div style="overflow-x:auto;">
+    <div class="cal-grid">
+      <div class="cal-header">Plant</div>
+      <div class="cal-header">Feb</div>
+      <div class="cal-header">Mar</div>
+      <div class="cal-header">Apr</div>
+      <div class="cal-header">May</div>
+      <div class="cal-header">Jun</div>
+      <div class="cal-header">Jul</div>
+      <div class="cal-header">Aug</div>
+      <div class="cal-header">Sep</div>
+
+      <div class="cal-plant">🥦 Broccoli</div>
+      <div class="cal-cell"><span class="cal-active cal-indoor">Indoor Start</span></div>
+      <div class="cal-cell"><span class="cal-active cal-transplant">Transplant</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-indoor">Fall Start</span></div>
+      <div class="cal-cell"><span class="cal-active cal-transplant">Transplant</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+
+      <div class="cal-plant">🥦 Cauliflower</div>
+      <div class="cal-cell"><span class="cal-active cal-indoor">Indoor Start</span></div>
+      <div class="cal-cell"><span class="cal-active cal-transplant">Transplant</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-indoor">Fall Start</span></div>
+      <div class="cal-cell"><span class="cal-active cal-transplant">Transplant</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+
+      <div class="cal-plant">🫒 Beets</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Direct Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Sow Again</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"></div>
+
+      <div class="cal-plant">🟣 Turnips</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Direct Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Fall Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+
+      <div class="cal-plant">🥬 Bok Choy</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Direct Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Fall Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+
+      <div class="cal-plant">🟣 Kohlrabi</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Direct Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Fall Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+
+      <div class="cal-plant">🧅 Green Onion</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Direct Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Sow Again</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+
+      <div class="cal-plant">🧄 Garlic</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Plant Cloves</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Fall Plant</span></div>
+
+      <div class="cal-plant">🥒 Zucchini</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-indoor">Indoor Start</span></div>
+      <div class="cal-cell"><span class="cal-active cal-transplant">Transplant</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest</span></div>
+      <div class="cal-cell"></div>
+
+      <div class="cal-plant">🌱 Radish</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Direct Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest!</span></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Sow Again</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest!</span></div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Fall Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Harvest!</span></div>
+
+      <div class="cal-plant">🌼 Chamomile</div>
+      <div class="cal-cell"></div>
+      <div class="cal-cell"><span class="cal-active cal-direct">Direct Sow</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Growing</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Blooming</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Blooming</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Blooming</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Blooming</span></div>
+      <div class="cal-cell"><span class="cal-active cal-harvest">Blooming</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ CARE TIPS ══════════════════════ -->
+<section class="garden-section">
+  <h2>🧑‍🌾 Raised Bed Care Tips</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h3>💧 Watering Strategy</h3>
+      <ul>
+        <li>Raised beds dry out faster than ground — check moisture every 1–2 days in summer</li>
+        <li>Water deeply in the 12″ south half; broccoli, cauliflower, beets &amp; zucchini all need moisture at depth</li>
+        <li>The 8″ north half needs more frequent, lighter watering — shallow roots dry quickly</li>
+        <li>Mulch the surface with straw or shredded leaves to retain moisture</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>🥦 Succession Planting</h3>
+      <ul>
+        <li><strong>Radishes:</strong> Sow every 2–3 weeks for continuous harvest March–May, then again Aug–Sep</li>
+        <li><strong>Broccoli &amp; Cauliflower:</strong> Spring crop → summer break → fall transplant in July/August</li>
+        <li><strong>Bok Choy:</strong> Spring crop (Mar–Apr), then fall crop (Aug–Sep) — bolts in summer heat</li>
+        <li><strong>Turnips:</strong> Spring sow for May harvest, then fall sow in August for October harvest</li>
+        <li><strong>Zucchini:</strong> Transplant after last frost (May); harvest regularly to keep plants producing through August</li>
+        <li><strong>Garlic:</strong> Plant cloves in spring (Apr) or fall (Sep–Oct) for next-year harvest; fall planting yields larger bulbs</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>📏 Depth Advantage</h3>
+      <ul>
+        <li><strong>12″ south side:</strong> Broccoli taproots go 8–12″; beet roots need 10–12″; turnip roots 8–10″; zucchini roots 12″+</li>
+        <li><strong>8″ north side:</strong> Kohlrabi bulb forms above soil (roots 4–6″); bok choy 4–6″; radish 4–6″; garlic 4–6″</li>
+        <li>The divider prevents deep-watering the south half from over-saturating the shallow north half</li>
+        <li>Different depths = different soil warming rates; the shallow side warms up faster in spring</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════ SHOPPING LIST ══════════════════════ -->
+<section class="garden-section">
+  <h2>📦 Shopping List</h2>
+  <div style="overflow-x:auto;">
+    <table class="companion-table">
+      <thead>
+        <tr><th>Plant</th><th>Qty</th><th>Half</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>🥦 Broccoli</td><td><strong>4</strong></td><td>South (12″)</td><td>Calabrese, De Cicco, Waltham 29, Green Magic — side-shoot types extend harvest</td></tr>
+        <tr><td>🥦 Cauliflower</td><td><strong>2</strong></td><td>South (12″)</td><td>Snowball, Graffiti (purple)</td></tr>
+        <tr><td>🫒 Beets</td><td><strong>4</strong></td><td>South (12″)</td><td>Detroit Dark Red, Golden, Chioggia, Cylindra</td></tr>
+        <tr><td>🟣 Turnips</td><td><strong>4</strong></td><td>South (12″)</td><td>Purple Top, Tokyo Cross, Hakurei, Golden Globe</td></tr>
+        <tr><td>🥒 Zucchini</td><td><strong>2</strong></td><td>South (12″)</td><td>Black Beauty &amp; Patio Star — compact bush types for south edge</td></tr>
+        <tr><td>🥬 Bok Choy</td><td><strong>4</strong></td><td>North (8″)</td><td>Joi Choi, Mei Qing, Baby; spring + fall crops</td></tr>
+        <tr><td>🟣 Kohlrabi</td><td><strong>3</strong></td><td>North (8″)</td><td>Purple Vienna, White Vienna, Early White</td></tr>
+        <tr><td>🌱 Radish</td><td><strong>3</strong></td><td>North (8″)</td><td>Cherry Belle, French Breakfast, Watermelon; 25-day crop</td></tr>
+        <tr><td>🧅 Green Onion</td><td><strong>2</strong></td><td>North (8″)</td><td>Evergreen Hardy White; pest deterrent companion</td></tr>
+        <tr><td>🧄 Garlic</td><td><strong>2</strong></td><td>North (8″)</td><td>Softneck &amp; Hardneck; powerful pest deterrent for brassicas</td></tr>
+        <tr><td>🌼 Chamomile</td><td><strong>2</strong></td><td>North (8″)</td><td>German chamomile; brassica companion &amp; pollinator</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:0.82rem; color:#8D6E63; margin-top:0.75rem;"><strong>Total:</strong> 32 plants across 2 halves — 12 species of brassicas, roots, squash &amp; companions not in the main 8×16 box, standing boxes, or greens box.</p>
+</section>
+
+<!-- ══════════════════════ DESIGN PRINCIPLES ══════════════════════ -->
+<section class="garden-section">
+  <h2>💡 Design Principles</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h3>🔀 Variety Strategy</h3>
+      <ul>
+        <li><strong>Zero overlap</strong> with the 8×16 ground box (tomatoes, peppers, basil, beans, carrots, etc.)</li>
+        <li><strong>Zero overlap</strong> with the standing boxes (cucumber, strawberry, eggplant, etc.)</li>
+        <li><strong>Zero overlap</strong> with the lettuce &amp; greens box (lettuce, spinach, arugula, kale, chard, cilantro)</li>
+        <li>This is the dedicated <strong>brassica, root &amp; squash bed</strong> — 12 species of cool-season crops plus zucchini</li>
+      </ul>
+    </div>
+    <div class="tip-card">
+      <h3>📐 Why This Layout</h3>
+      <ul>
+        <li><strong>South half (12″):</strong> Deep-rooted broccoli, cauliflower, beets, turnips &amp; zucchini get the extra soil depth they need</li>
+        <li><strong>North half (8″):</strong> Shallow-rooted bok choy, kohlrabi &amp; radish thrive in 8″; garlic, green onion &amp; chamomile as companions</li>
+        <li>Divider prevents overwatering the shallow side when the deep side needs a good soak</li>
+        <li>North side (near house) gets light shade from house wall in hottest hours — helps prevent brassica bolting</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
